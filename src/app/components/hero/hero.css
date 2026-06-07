@@ -1,0 +1,210 @@
+/* 1. CONTENEDOR PRINCIPAL: Define la altura y centra la sección en pantalla */
+.hero-container{
+    min-height: 85vh; /*Ocupa el 85% de la altura de la pantalla del dispositivo en el que vean*/
+    display: flex;
+    align-items: center;/*alinea los item dentro de este contenedor de forma central*/
+    justify-content: center;/*alinear y distribuir entre los elementos hijos a lo largo del eje principal*/
+    padding: 2rem;/*1rem equivable a 16px*/
+}
+
+/* 2.ENVOLTORIO INTERNO: Divide la pantalla en dos columnas (Texto | Foto) */
+.hero-content{
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;/*primer elemento pegado al borde isquierdo y el ultimo al borde derecho y 
+                                    el espacio sobrante se reparte entre los elementos intermedio*/
+    gap: 3rem; /*Espacio de sepacion entre las dos columnas */
+}
+
+/* 3.COLUMNA DE TEXTO: Controla el ancho maximo del texto */
+.hero-text{
+    flex: 1; /*Le dice que tome el espacio disponible proporcionalmente*/
+    max-width: 650px;
+}
+
+/* 4.ESTILOS TIPOGRÁFICOS: Diseños futuristas del texto */
+.hero-subtitle{
+    color: var(--accent-cyan);/*usamos la variable del style.css*/
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 2px;/* Separa un poco las letras para darle un look de sistemas */
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title{
+    font-size: 3.5rem;/*tamaño de la letra*/
+    font-weight: 800;/*define que tan grueso o delgado se ven los caracteres de un texto */
+    color: var(--text-light);
+    line-height: 1.2;/*interlineado*/
+}
+
+.hero-tagline{
+    font-size: 2.2rem;
+    font-weight: 700;
+    /*Creamos un efecto de degradado futurista en el texto*/
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    --webkit-background-clip: text;
+    --webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+}
+
+.hero-description{
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #9ca3af;/*contraste con el titulo*/
+    margin-bottom: 2.5rem;
+}
+
+/*===========================================================================================================================================
+5. BLOQUE DE BOTONES (LLAMADA A LA ACCION)
+=================================================================================================================================*/
+.hero-actions{
+    display: flex;
+    gap: 1.5rem;/*separacion entre ambos botones*/
+}
+
+/* Estilos base compartidos para ambos botones */
+.btn-primary, .btn-secondary{
+    padding: 0.8rem 2rem;/*aplica un espaciado interior de manera asimetrica, el primer valor(08rem) aplica al relleno vertical(arriba, abajo
+                            el segundo valor aplica al relleno horizontal(izquierda, derecha))*/
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;/*Quita la linea de enlace tradicional del texto*/
+    transition: all 0.3s ease; /*LA CLAVE: Hace que cualquier cambio visual dure 0.3 segundos y se vea suave*/
+    display: inline-block;/*permite que los elementos se mantengasn uno al lado del otro, sin perder las propiedades de un elemento bloque*/
+}
+
+/* Botón Principal:Estilo sólido y brillante */
+.btn-primary{
+    background-color: var(--accent-cyan);
+    color: var(--background-dark);
+    box-shadow: 0 4px 20px rgba(0, 242, 254, 0.3);/*Sutil brillo de neón abajo, primer valor 0 desplazamiento horizontal
+                    segundo valor 4px desplazamiento verticar se mueve hacia abajo del elemento, tercer valor 20px radio de desenfoque blur*/
+}
+
+/* Microinteraccion del Botón Principal */
+.btn-primary:hover{
+    transform: translateY(-3px);/*Eleva el botón 3 píxeles hacia arriba*/
+    box-shadow: 0 6px 25px rgba(0, 242, 254, 0.6);/*Intensifica el brillo de neón*/
+}
+
+/*Botón Secundario: Estilos transparente con borde*/
+.btn-secondary{
+    background-color: transparent;
+    color: var(--text-light);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Microinteracción del Botón Secundario */
+.btn-secondary:hover{
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    transform: translateY(-3px);
+}
+
+/*===========================================================================================================================================
+6. CONTENEDOR DEL AVATAR (LADO DERECHO)
+===========================================================================================================================================*/
+.hero-image-box{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* El elemento interno que simula el marco futurista de la foto */
+.hero-avatar-placeholder{
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;/*Lo transforma en un circulo perfecto*/
+    background: var(--card-bg);
+    border: 2px solid rgba(0, 242, 254, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #6b7280;
+    font-weight: 500;
+    overflow: hidden;/*corta los bordes de la foto para que se mantenga circular*/
+    /* Sombra interna(inset shadow) y externa(drop shadow) para dar efecto de profundidad de pantalla tecnologica 
+    para que se cree una sobre interna utilizamos inset y las propiedades son iguales */
+    box-shadow: 
+    0 0 30px rgba(79, 172, 254, 0.2),
+    inset 0 0 20px rgba(0, 242, 254, 0.1);
+
+    transition: all 0.5s ease;
+}
+
+.hero-avatar-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;/*Ajusta la imagen de manera proporcional llenando todo el contenedor*/
+  object-position: center top;/*centra el enfoque en tu rostro*/
+  border-radius: 50%;
+}
+
+/* Microinteracción de la foto: efecto de flotación y escaneo */
+.hero-avatar-placeholder:hover{
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 40px rgba(0, 242, 254, 0.5);
+    transform: scale(1.03);/*Agranda el círculo un 3% suavemente*/
+}
+
+/* ==========================================================================
+   7. OPTIMIZACIÓN RESPONSIVA (PANTALLAS MEDIANAS Y MÓVILES)
+   ========================================================================== */
+@media (max-width: 968px) {
+  .hero-container {
+    min-height: auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .hero-content {
+    flex-direction: column-reverse; /* Invierte el orden: la foto se coloca arriba y el texto abajo */
+    text-align: center;
+    gap: 2.5rem;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra el texto y los subtítulos */
+  }
+
+  .hero-title {
+    font-size: 2.5rem; /* Achicamos un poco el título en pantallas móviles */
+  }
+
+  .hero-tagline {
+    font-size: 1.8rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero-avatar-placeholder {
+    width: 260px; /* Reducimos el tamaño del círculo para que quepa en cualquier celular */
+    height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column; /* En celulares muy pequeños, los botones se apilan uno sobre otro */
+    width: 100%;
+    gap: 1rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%; /* Los botones toman todo el ancho de la pantalla del celular */
+    text-align: center;
+  }
+}

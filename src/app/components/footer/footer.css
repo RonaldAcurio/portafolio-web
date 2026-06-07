@@ -1,0 +1,130 @@
+/*===============================================================================================================================================
+1. CONTENEDOR PRINCIPAL DEL FOOTER
+=============================================================================================================================================*/
+.footer-section{
+    background-color: #070a12;/*Un tono un poco mas oscuro que el fondo general para dar contraste*/
+    padding: 4rem 2rem 2rem;
+    border-top: 1px solid rgba(0, 242, 254, 0.1);/*Linea divisoria cian muy sutil (efecto circuito)*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+}
+
+.footer-container{
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;/*Permite que si la pantalla es chica, los bloques se apilen*/
+    gap: 2rem;
+}
+
+/*===============================================================================================================================================
+2. BLOQUE DE MARCA (IZQUIERDA)
+==============================================================================================================================================*/
+
+.footer-brand{
+    max-width: 400px;
+}
+
+.footer-logo{
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.footer-logo span{
+    color: var(--accent-cyan);/*Resalta el .dev en color cian tecnologico*/
+}
+
+.footer-phrase{
+    color: #9ca3af;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/*================================================================================================================================================
+3. BLOQUE DE ENLACES DE CONTACTO (DERECHA)
+===============================================================================================================================================*/
+.footer-links h4{
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.social-grid{
+    display: flex;
+    gap: 1.5rem;
+}
+
+/*Estilo individual para cada enlace de contacto*/
+.social-item{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/*los iconos SVG heredan el color del texto gracias a 'currentColor' en el HTML */
+.social-item svg{
+    transition: tranform 0.3s ease;
+}
+
+/*Microinteracción al pasar el mouuse por encima del contacto*/
+.social-item:hover{
+    color: var(--accent-cyan);
+}
+
+.social-item:hover svg{
+    transform: translateY(-2px);/*El icono salta sutilmente hacia arriba*/
+}
+
+/*=====================================================================================================================================================
+4. BARRA DE CRÉDITOS INFERIOR (COPYRIGHT)
+====================================================================================================================================================*/
+.foter-bottom{
+    width: 100%;
+    max-width: 1200px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);/*Linea divisora interna muy delgada*/
+    padding-top: 1.5rem;
+    text-align: center;
+}
+
+.footer-bottom p{
+    color: #6b7280;/*Gris mas apagado para que no compita con el contenido principal*/
+    font-size: 0.85rem;
+}
+
+/* Color corporativo de WhatsApp al hacer hover */
+.social-item.whatsapp-item:hover {
+  color: #25D366; 
+}
+
+/* ==========================================================================
+   5. OPTIMIZACIÓN RESPONSIVA
+   ========================================================================== */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+  }
+
+  .social-grid {
+    justify-content: center; /* Centra los botones de GitHub y Correo en móviles */
+  }
+}

@@ -1,0 +1,161 @@
+/*============================================================================================================================================
+1. CONTENEDOR DE LA SECCIÓN
+==========================================================================================================================================*/
+.about-section{
+    padding: 6rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-container{
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: row; /* Elementos uno al lado del otro, filas */
+    gap: 4rem;
+    align-items: flex-start;/*alinea todos los elementos hijos(flex items) al innicio del eje transversal de su contenedor flexible
+                si el contenedor es horizontal los elementos se alineará arriba, si la direccion es vertical se alinearan a la izquierda*/
+}
+
+/*================================================================================================================================================
+2. COLUMNA IZQUIERDA: INFORMACIÓN PERSONAL
+===============================================================================================================================================*/
+
+.about-infor{
+    flex: 1;
+}
+
+.section-title{
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    position: relative;/*desplaza un elemento en la página tomando en cuenta su ubicación original en el flujo normal del documento*/
+    display: inline-block;
+}
+
+/* Decoración futurista: una línea cian debajo del título de la sección */
+.section-title::after{/*Pseudoelemento ::after, se lo utiliza comúnmente para crear lineas, border o a{adir pequeños iconos*/
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 50px;
+    height: 4px;
+    background-color: var(--accent-cyan);
+    border-radius: 2px;
+}
+
+.about-text{
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #9ca3af;
+    margin-bottom: 1.2rem;
+}
+
+/* Resaltado de palabras clave en tu perfil */
+.about-text strong{
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+/*=================================================================================================================================================
+3. COLUMNA DERECHA: CUADRÍCULA DE TECNOLOGÍAS (CSS GRID)
+================================================================================================================================================*/
+.about-skills{
+    flex: 1.2;/*le damos un poco más de espacio a la cuadrícula */
+}
+
+.skills-subtitle{
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Configuración de la Rejilla/Grid */
+.skills-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));/*Rejilla inteligente y responsiva
+                        repeat()indica el patron de columnas que se repetiran, auto-fit ajusta el tamaño de los elementos para llenar todo el espacio
+                        disponible, minmax(220px, 1fr) es el tamaño de cada columna- minimo(220px) la columna nunca medira menos de 220px de ancho
+                        maximo (1fr) si sobre espacio la columna se expandera para ocupar 1 fraccion del espacio*/
+    gap: 1.5rem;
+}
+
+/*====================================================================================================================================================
+4. TARJETAS DE TECNOLOGÍAS (Efecto Cristal del Futuro)
+====================================================================================================================================================*/
+.skill-card{
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);/*El truco del cristal: desenfoca lo que esta atrás*/
+    --webkit-backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.35, 1.275);/*Animacion elástica premiun*/
+}
+
+.skill-card h4{
+    font-size: 1.2rem;
+    color: var(--accent-purple);/*Título de la tarjeta en tono azul/morado */
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.skill-card ul{
+    list-style: none;/*Quitamos los puntitos de la lista tradicional*/
+}
+
+.skill-card li{
+    font-size: 1rem;
+    color: #9ca3af;
+    margin-bottom: 0.6rem;
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+/* Viñeta futurista personalizada antes de cada tecnología */
+.skill-card li::before{/*pseudoelemento utilizado para insertar contenido,estilos visuales justo antes del contenido principal*/
+    content: '▹';/*Un pequeño triángulo elegante en vez del punto gordo */
+    position: absolute;
+    left: 0;
+    color: var(--accent-cyan);
+}
+
+/*Microinteracción de las Tarjetas */
+.skill-card:hover{
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(0, 242, 254, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1);
+}
+
+/* ==========================================================================
+   5. OPTIMIZACIÓN RESPONSIVA (TABLETS Y CELULARES)
+   ========================================================================== */
+@media (max-width: 968px) {
+  .about-container {
+    flex-direction: column; /* Apila el texto arriba y las tecnologías abajo */
+    gap: 3rem;
+  }
+
+  .about-info, .about-skills {
+    flex: none;
+    width: 100%; /* Ambos bloques toman todo el ancho disponible */
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-section {
+    padding: 4rem 1.2rem; /* Reducimos espacios laterales en pantallas muy compactas */
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr; /* En celulares pequeños, las tarjetas de habilidades van una por fila */
+  }
+}
