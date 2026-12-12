@@ -1,46 +1,54 @@
 /*===================================================================================================================================================
 1. CONTENEDOR GENERAL DE PROYECTOS
 ==================================================================================================================================================*/
-.projects-section{
+.projects-section {
     padding: 6rem 2rem;
     display: flex;
     justify-content: center;
 }
 
-.projects-container{
+.projects-container {
     max-width: 1200px;
     width: 100%;
 }
 
-.projects-subtitle{
+.projects-subtitle {
     color: #9ca3af;
     font-size: 1.1rem;
     margin-top: 0.5rem;
     margin-bottom: 3rem;
 }
 
-/* Rejilla para los proyectos(en el futuro se adaptara para mas proyectos) */
-.projects-grid{
+/* Rejilla para los proyectos (en el futuro se adaptará para más proyectos) */
+.projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 2.5rem;
 }
 
 /*===================================================================================================================================================
 2. LA TARJETA DEL PROYECTO (Estilo Hardware Futurista)
 ==================================================================================================================================================*/
-.project-card{
+.projects-card {
     background: var(--card-bg);
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 16px;
-    overflow: hidden; /*Corta las esquinas de la imagen de arriba para que sigan la curva de la tarjeta */
+    overflow: hidden;
     backdrop-filter: blur(10px);
-    --webkit-backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
 }
 
-/*Contenedor de la vista previa*/
-.project-image-box{
+.projects-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(79, 172, 254, 0.3);
+    box-shadow: 0 15px 35px rgba(79, 172, 254, 0.1);
+}
+
+/* Contenedor de la vista previa */
+.project-image-box {
     width: 100%;
     height: 200px;
     background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
@@ -48,21 +56,65 @@
     justify-content: center;
     align-items: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: zoom-in;
+    position: relative;
 }
 
-.project-image-placeholder{
+.project-image-placeholder {
     color: var(--accent-purple);
     font-weight: 600;
     font-size: 0.9rem;
     letter-spacing: 1px;
 }
 
-/*Cuerpo de información de la tarjeta*/
-.project-content{
-    padding: 2rem;
+/* Control de la imagen del proyecto */
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.5s ease;
+    padding: 0.5rem;
 }
 
-.project-tag{
+.projects-card:hover .project-img {
+    transform: scale(1.05);
+}
+
+/* Capa sutil que aparece al pasar el mouse sobre la foto de la tarjeta */
+.image-overlay-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 242, 254, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-overlay-hover span {
+    color: #fff;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.project-image-box:hover .image-overlay-hover {
+    opacity: 1;
+}
+
+/* Cuerpo de información de la tarjeta */
+.project-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-tag {
     color: var(--accent-cyan);
     font-size: 0.8rem;
     font-weight: 700;
@@ -72,36 +124,36 @@
     margin-bottom: 0.5rem;
 }
 
-.project-name{
+.project-name {
     font-size: 1.5rem;
     color: var(--text-light);
     margin-bottom: 1rem;
     font-weight: 700;
 }
 
-.project-description{
+.project-description {
     color: #9ca3af;
     font-size: 1rem;
     line-height: 1.6;
     margin-bottom: 1.5rem;
-    height: 75px;/*Altura fija para que la descripcion no descuadre las tarjetas futuras*/
-    overflow: hidden;
 }
 
 /*======================================================================================================================================================
 3. TECH STACK (Etiquetas de Tecnologías / Badge)
 =====================================================================================================================================================*/
-.project-tech-stack{
+.project-tech-stack {
     display: flex;
-    flex-wrap: wrap;/*Si son muchas tecnologias, saltan a la siguiente linea de forma ordenada*/
+    flex-wrap: wrap;
     gap: 0.6rem;
+    margin-top: auto;
     margin-bottom: 2rem;
 }
 
-.tech-badge{
+.tech-badge {
     background: rgba(0, 242, 254, 0.06);
     color: var(--accent-cyan);
     padding: 0.3rem 0.8rem;
+    border-radius: 6px;
     font-size: 0.8rem;
     font-weight: 600;
     border: 1px solid rgba(0, 242, 254, 0.15);
@@ -110,14 +162,14 @@
 /*==========================================================================================================================================================
 4. BOTÓN DE REPOSITORIO (Estilo UI Moderno)
 =========================================================================================================================================================*/
-.project-links{
+.project-links {
     display: flex;
 }
 
-.project-btn{
+.project-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;/* Espacio entre icono SVG y el tecto */
+    gap: 0.5rem;
     padding: 0.6rem 1.12rem;
     border-radius: 8px;
     font-size: 0.9rem;
@@ -126,122 +178,66 @@
     transition: all 0.3s ease;
 }
 
-.repo-btn{
+.repo-btn {
     background: rgba(255, 255, 255, 0.05);
     color: var(--text-light);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Microinteracción de la tarjeta y el boton */
-.project-card:hover{
-    transform: translateY(-8px);
-    border-color: rgba(79, 172, 254, 0.3);
-    box-shadow: 0 15px 35px rgba(79, 172, 254, 0.1);
-}
-
-.repo-btn:hover{
+.repo-btn:hover {
     background: var(--text-light);
     color: var(--background-dark);
-}
-
-/* Control de la imagen del proyecto */
-.project-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* Encoge la imagen para que se vea COMPLETA sin recortar nada */
-  object-position: center; /* Centra la captura horizontal y verticalmente */
-  transition: transform 0.5s ease;
-  padding: 0.5rem; /* Le da un pequeño margen interno para que la app no pegue con los bordes */
-}
-
-/* Efecto opcional: cuando pasas el mouse por la tarjeta, la imagen hace un mini zoom elegante */
-.projects-card:hover .project-img {
-  transform: scale(1.05);
-}
-
-/* Indicador visual de que la imagen es interactiva */
-.project-image-box {
-  cursor: zoom-in;
-  position: relative;
-}
-
-/* Capa sutil que aparece al pasar el mouse sobre la foto de la tarjeta */
-.image-overlay-hover {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 242, 254, 0.2);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.image-overlay-hover span {
-  color: #fff;
-  font-weight: 600;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-}
-
-.project-image-box:hover .image-overlay-hover {
-  opacity: 1;
 }
 
 /* ==========================================================================
    ESTILOS DEL MODAL INTERACTIVO (PANTALLA COMPLETA)
    ========================================================================== */
 .lightbox-modal {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(7, 10, 18, 0.95); /* Fondo oscuro traslúcido de alta densidad */
-  z-index: 9999; /* Se superpone a cualquier componente, header o footer */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  pointer-events: none; /* Evita que estorbe al hacer clic cuando está oculto */
-  transition: opacity 0.4s ease;
-  padding: 2rem;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(7, 10, 18, 0.95);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    padding: 2rem;
 }
 
-/* Clase activa que Angular inyectará al dar clic */
 .lightbox-modal.active {
-  opacity: 1;
-  pointer-events: auto;
+    opacity: 1;
+    pointer-events: auto;
 }
 
-/* La imagen expandida */
 .lightbox-content {
-  max-width: 90%;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 25px 50px -12px rgba(0, 242, 254, 0.25);
-  transform: scale(0.9);
-  transition: transform 0.4s ease;
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0, 242, 254, 0.25);
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
 }
 
 .lightbox-modal.active .lightbox-content {
-  transform: scale(1); /* Efecto de crecimiento elástico al abrirse */
+    transform: scale(1);
 }
 
-/* Botón de cerrar flotante */
 .lightbox-close {
-  position: absolute;
-  top: 2rem;
-  right: 2rem;
-  background: none;
-  border: none;
-  color: #ffffff;
-  font-size: 3rem;
-  cursor: pointer;
-  line-height: 1;
-  transition: color 0.3s ease;
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 3rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
 }
 
 .lightbox-close:hover {
-  color: var(--accent-cyan);
+    color: var(--accent-cyan);
 }

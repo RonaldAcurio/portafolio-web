@@ -7,28 +7,61 @@
         </p>
 
         <div class="projects-grid">
+
             <article class="projects-card">
-                <div class="project-image-box" (click)="openLightbox()">
+                <div class="project-image-box" (click)="openLightbox('captura-frugalp.png', 'Vista previa del Sistema de Asistencia y Operaciones FRUGALP')">
+                    <img src="captura-frugalp.png" alt="Vista previa del Sistema de Asistencia y Operaciones FRUGALP" class="project-img">
+                    <div class="image-overlay-hover">
+                        <span>🔍 Clic para ampliar</span>
+                    </div>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-tag">Plataforma Web &middot; Operaciones en Campo</span>
+                    <h3 class="project-name">Sistema de Asistencia y Control Operativo (FRUGALP)</h3>
+
+                    <p class="project-description">
+                        Sistema en producción para digitalizar la asistencia y labores diarias en campo y taller,
+                        reemplazando registros en papel. Soporta marcación por código temporal de 24 h, QR dinámico
+                        y carnet físico con operación sin conexión, detección de préstamos entre haciendas y cierre de jornada.
+                    </p>
+
+                    <div class="project-tech-stack">
+                        <span class="tech-badge">Angular</span>
+                        <span class="tech-badge">TypeScript</span>
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">Offline-First</span>
+                        <span class="tech-badge">SQL</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/RonaldAcurio/Horometros_FRUGALP" target="_blank" rel="noopener noreferrer" class="project-btn repo-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                            </svg>
+                            Ver proyecto
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="projects-card">
+                <div class="project-image-box" (click)="openLightbox('captura-dashboard.png', 'Vista previa del Sistema de Gestión de Créditos')">
                     <img src="captura-dashboard.png" alt="Vista previa del Sistema de Gestión de Créditos" class="project-img">
                     <div class="image-overlay-hover">
                         <span>🔍 Clic para ampliar</span>
                     </div>
                 </div>
 
-                <div class="lightbox-modal" [class.active]="isLightboxOpen" (click)="closeLightbox()">
-  
-                    <button class="lightbox-close" (click)="closeLightbox()">&times;</button>
-                    
-                    <img src="captura-dashboard.png" alt="Vista ampliada" class="lightbox-content" (click)="$event.stopPropagation()">
-                </div>
-
                 <div class="project-content">
-                    <span class="project-tag">Aplicación Web & Escritorio</span>
+                    <span class="project-tag">Aplicación Web &amp; Escritorio</span>
                     <h3 class="project-name">Sistema de Gestión de Créditos</h3>
 
                     <p class="project-description">
-                        Software integral desarrollado para optimízar el control de créditos de clientes.
-                        Permite gestionar cuentas por cobros, automatizar el cálculo de cuotas y registrar historial de pagos de manera eficiente.
+                        Software integral desarrollado para optimizar el control de créditos de clientes.
+                        Permite gestionar cuentas por cobrar, automatizar el cálculo de cuotas y registrar
+                        el historial de pagos de manera eficiente.
                     </p>
 
                     <div class="project-tech-stack">
@@ -39,7 +72,7 @@
                     </div>
 
                     <div class="project-links">
-                        <a href="https://github.com/RonaldAcurio/Empresa_Jessica.git" target="_blank" class="project-btn repo-btn">
+                        <a href="https://github.com/RonaldAcurio/Empresa_Jessica.git" target="_blank" rel="noopener noreferrer" class="project-btn repo-btn">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
                                 <path d="M9 18c-4.51 2-5-2-7-2"></path>
@@ -49,6 +82,20 @@
                     </div>
                 </div>
             </article>
+
+        </div>
+
+        <div class="lightbox-modal" [class.active]="!!activeLightboxSrc" (click)="closeLightbox()">
+            <button type="button" class="lightbox-close" (click)="closeLightbox()">&times;</button>
+
+            @if (activeLightboxSrc) {
+                <img
+                    [src]="activeLightboxSrc"
+                    [alt]="activeLightboxAlt"
+                    class="lightbox-content"
+                    (click)="$event.stopPropagation()"
+                >
+            }
         </div>
 
     </div>
